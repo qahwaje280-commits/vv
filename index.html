@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة الإلكتروني: الأدب في عصر صدر الإسلام</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .header h2 {
+            font-size: 20px;
+            font-weight: normal;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #f1c40f;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #ecf0f1;
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #34495e;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1abc9c, #2ecc71);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .lessons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .lesson-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lesson-card.active {
+            border-color: #3498db;
+            background-color: #f0f8ff;
+        }
+        
+        .lesson-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .lesson-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .lesson-info {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-progress {
+            height: 8px;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .lesson-progress-fill {
+            height: 100%;
+            background-color: #3498db;
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .questions-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .questions-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .questions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f2f6;
+        }
+        
+        .questions-title {
+            font-size: 22px;
+            color: #2c3e50;
+        }
+        
+        .question-counter {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9fafc;
+            border-left: 4px solid #3498db;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #3498db;
+            font-size: 16px;
+        }
+        
+        .question-status {
+            font-size: 14px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+        }
+        
+        .question-status.correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .question-status.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 15px;
+        }
+        
+        .option:hover {
+            background-color: #f8f9fa;
+            border-color: #3498db;
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #3498db;
+            font-weight: bold;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .results-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .results-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .results-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .result-stat {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #3498db;
+        }
+        
+        .result-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .result-label {
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+        
+        .lesson-result {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .lesson-result-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .lesson-result-score {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #2c3e50;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            font-size: 24px;
+        }
+        
+        @media print {
+            .print-btn, .controls, .footer {
+                display: none !important;
+            }
+            
+            body {
+                padding: 0;
+            }
+            
+            .questions-container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .question {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>بنك الأسئلة الإلكتروني الكامل</h1>
+        <h2>الوحدة الأولى: العصر الجاهلي - جميع الدروس مع نظام التصحيح الفوري</h2>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-value">4</div>
+                <div class="stat-label">دروس كاملة</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">78</div>
+                <div class="stat-label">سؤالاً</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">التقدم العام</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">0</div>
+                <div class="stat-label">إجمالي النقاط</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">0</div>
+                <div class="stat-label">الأسئلة المجابة</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">0%</div>
+                <div class="stat-label">الدقة الإجمالية</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span>تتبع التقدم</span>
+                <span id="overall-progress">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="lessons-container">
+        <div class="lesson-card active" data-lesson="1">
+            <div class="lesson-number">1</div>
+            <div class="lesson-title">أثر الإسلام في الشعر والنثر</div>
+            <div class="lesson-info">20 سؤالاً</div>
+            <div class="lesson-progress">
+                <div class="lesson-progress-fill" data-lesson="1" style="width: 0%"></div>
+            </div>
+            <div style="text-align: left; margin-top: 10px; font-size: 14px; color: #3498db;">التقدم: <span class="lesson-progress-text">0%</span></div>
+        </div>
+        
+        <div class="lesson-card" data-lesson="2">
+            <div class="lesson-number">2</div>
+            <div class="lesson-title">ظاهرة الغزل في الشعر الأموي</div>
+            <div class="lesson-info">18 سؤالاً</div>
+            <div class="lesson-progress">
+                <div class="lesson-progress-fill" data-lesson="2" style="width: 0%"></div>
+            </div>
+            <div style="text-align: left; margin-top: 10px; font-size: 14px; color: #3498db;">التقدم: <span class="lesson-progress-text">0%</span></div>
+        </div>
+        
+        <div class="lesson-card" data-lesson="3">
+            <div class="lesson-number">3</div>
+            <div class="lesson-title">شعر النقائض</div>
+            <div class="lesson-info">20 سؤالاً</div>
+            <div class="lesson-progress">
+                <div class="lesson-progress-fill" data-lesson="3" style="width: 0%"></div>
+            </div>
+            <div style="text-align: left; margin-top: 10px; font-size: 14px; color: #3498db;">التقدم: <span class="lesson-progress-text">0%</span></div>
+        </div>
+        
+        <div class="lesson-card" data-lesson="4">
+            <div class="lesson-number">4</div>
+            <div class="lesson-title">النثر في عصر صدر الإسلام والعصر الأموي</div>
+            <div class="lesson-info">20 سؤالاً</div>
+            <div class="lesson-progress">
+                <div class="lesson-progress-fill" data-lesson="4" style="width: 0%"></div>
+            </div>
+            <div style="text-align: left; margin-top: 10px; font-size: 14px; color: #3498db;">التقدم: <span class="lesson-progress-text">0%</span></div>
+        </div>
+    </div>
+    
+    <div class="questions-container active" id="lesson-1">
+        <div class="questions-header">
+            <div class="questions-title">الدرس الأول: أثر الإسلام في الشعر والنثر</div>
+            <div class="question-counter">20 سؤالاً</div>
+        </div>
+        
+        <div id="questions-list-1">
+            <!-- سيتم إضافة الأسئلة ديناميكيًا باستخدام JavaScript -->
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prev-lesson">الدرس السابق</button>
+            <button class="btn btn-primary" id="next-lesson">الدرس التالي</button>
+        </div>
+    </div>
+    
+    <div class="questions-container" id="lesson-2">
+        <div class="questions-header">
+            <div class="questions-title">الدرس الثاني: ظاهرة الغزل في الشعر الأموي</div>
+            <div class="question-counter">18 سؤالاً</div>
+        </div>
+        
+        <div id="questions-list-2">
+            <!-- سيتم إضافة الأسئلة ديناميكيًا باستخدام JavaScript -->
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prev-lesson-2">الدرس السابق</button>
+            <button class="btn btn-primary" id="next-lesson-2">الدرس التالي</button>
+        </div>
+    </div>
+    
+    <div class="questions-container" id="lesson-3">
+        <div class="questions-header">
+            <div class="questions-title">الدرس الثالث: شعر النقائض</div>
+            <div class="question-counter">20 سؤالاً</div>
+        </div>
+        
+        <div id="questions-list-3">
+            <!-- سيتم إضافة الأسئلة ديناميكيًا باستخدام JavaScript -->
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prev-lesson-3">الدرس السابق</button>
+            <button class="btn btn-primary" id="next-lesson-3">الدرس التالي</button>
+        </div>
+    </div>
+    
+    <div class="questions-container" id="lesson-4">
+        <div class="questions-header">
+            <div class="questions-title">الدرس الرابع: النثر في عصر صدر الإسلام والعصر الأموي</div>
+            <div class="question-counter">20 سؤالاً</div>
+        </div>
+        
+        <div id="questions-list-4">
+            <!-- سيتم إضافة الأسئلة ديناميكيًا باستخدام JavaScript -->
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prev-lesson-4">الدرس السابق</button>
+            <button class="btn btn-primary" id="next-lesson-4">الدرس التالي</button>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button class="btn btn-secondary" id="reset-lesson">
+            <span>↻</span> إعادة الدرس
+        </button>
+        <button class="btn btn-danger" id="reset-all">
+            <span>↺</span> إعادة الكل
+        </button>
+        <button class="btn btn-success" id="show-results">
+            <span>📊</span> عرض النتائج
+        </button>
+    </div>
+    
+    <div class="results-container" id="results">
+        <div class="results-title">نتائج الاختبار</div>
+        
+        <div class="results-stats">
+            <div class="result-stat">
+                <div class="result-value" id="total-answered">0</div>
+                <div class="result-label">إجمالي الأسئلة المجابة</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-value" id="correct-answers">0</div>
+                <div class="result-label">الإجابات الصحيحة</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-value" id="accuracy-rate">0%</div>
+                <div class="result-label">نسبة الدقة</div>
+            </div>
+            <div class="result-stat">
+                <div class="result-value" id="total-score">0</div>
+                <div class="result-label">إجمالي النقاط</div>
+            </div>
+        </div>
+        
+        <h3 style="margin: 20px 0 15px; color: #2c3e50;">تفصيل النتائج حسب الدروس:</h3>
+        
+        <div id="lesson-results">
+            <!-- سيتم إضافة نتائج الدروس ديناميكيًا -->
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn btn-primary" id="close-results">إغلاق النتائج</button>
+            <button class="btn btn-success" id="print-results">طباعة النتائج</button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        بنك الأسئلة الإلكتروني - الأدب في عصر صدر الإسلام | تم التطوير باستخدام HTML, CSS, JavaScript
+    </div>
+    
+    <div class="print-btn" id="print-btn" title="طباعة النتائج">
+        🖨️
+    </div>
+
+    <script>
+        // بيانات الأسئلة
+        const questionsData = {
+            1: [
+                {
+                    id: 1,
+                    question: "س1: سمي عصر الرسول ﷺ والخلفاء الراشدين بـ:",
+                    options: [
+                        "(أ) العصر الأموي",
+                        "(ب) عصر صدر الإسلام",
+                        "(ج) العصر العباسي الأول"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 2,
+                    question: "س2: بدأ العصر الأموي في زمن الخليفة:",
+                    options: [
+                        "(أ) الحكم بن مروان",
+                        "(ب) معاوية بن أبي سفيان",
+                        "(ج) مروان بن الحكم"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 3,
+                    question: "س3: أحد الآثار التي تركها تأثير الإسلام في اللغة:",
+                    options: [
+                        "(أ) الحفاظ عليها وديمومتها وإغناؤها بمفردات ومصطلحات",
+                        "(ب) تهذيبها ووضع ضوابط تعبيرية له",
+                        "(ج) صارت أكثر بلاغة وإقناعاً",
+                        "(د) تشجيعها للقيم الدينية من مكاره وفضائل"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 4,
+                    question: "س4: أحد الآثار التي تركها تأثير الإسلام في التعبير الأدبي والأساليب:",
+                    options: [
+                        "(أ) الحفاظ عليها وديمومتها وإغناؤها بمفردات ومصطلحات",
+                        "(ب) تهذيبها ووضع ضوابط تعبيرية له",
+                        "(ج) صارت أكثر بلاغة وإقناعاً",
+                        "(د) تشجيعها للقيم الدينية من مكاره وفضائل"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 5,
+                    question: "س5: قال الشنفرى: ولَسْتَ بِهِمْيْنَا فِي يُعْتَشِي سَوْلَمَهُ مُجْدَعَهُ سَفْيَنَاها وَهِي بَيْهِلَ<br>يمثل البيت السابق أهم أثر من آثار الإسلام في اللغة وهو:",
+                    options: [
+                        "(أ) الحفاظ على اللغة العربية وديمومتها وإغناؤها بمفردات ومصطلحات",
+                        "(ب) تهذيب اللغة والتخلص من الغريب والحوشي",
+                        "(ج) الصدق الموضوعي",
+                        "(د) الإقناع"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 6,
+                    question: "س6: جميع ما يأتي يمثل آثار الإسلام في التعبير الأدبي والأساليب ما عدا:",
+                    options: [
+                        "(أ) الإقناع",
+                        "(ب) ازدهار النثر",
+                        "(ج) الصدق الموضوعي",
+                        "(د) التخلص من الغريب والحوشي"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 7,
+                    question: "س7: أحد الآثار التي تركها الإسلام في الأغراض الشعرية من حيث محاربة تحريك العصبات القبلية في الافتخار والهجاء والحساسة:",
+                    options: [
+                        "(أ) شجع الشعر المُرسِخَ للقيم الدينية من مكاره وفضائل",
+                        "(ب) هذب الشعر ووضع ضوابطَ تعبيرِيَّةً له",
+                        "(ج) شجع الإسلام الشعر الذي يدافع عن الدين ويدعو للوحدة وتوحيد الصّف تحت راية الإسلام",
+                        "(د) حافظ على اللغة العربية وديمومتها وإغنائها بمفردات ومصطلحات"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 8,
+                    question: "س8: أحد الآثار التي تركها الإسلام في الأغراض الشعرية، من حيث محاربة إثارة العصبات وعدم احترام الكرامة الإنسانية والذي يقومُ على نظرة فردية لـ «إِنَّا» الشاعر:",
+                    options: [
+                        "(أ) حافظ على اللغة العربية وديمومتها وإغنائها بمفردات ومصطلحات",
+                        "(ب) هذب الشعر ووضع ضوابطَ تعبيرِيَّةً له",
+                        "(ج) شجع الإسلام الشعر الذي يدافع عن الدين ويدعو للوحدة وتوحيد الصّف تحت راية الإسلام",
+                        "(د) شجع الشعر المُرسِخَ للقيم الدينية من مكاره وفضائل"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 9,
+                    question: "س9: جميع ما يأتي يمثل آثار الإسلام في الأغراض الشعرية ما عدا:",
+                    options: [
+                        "(أ) حافظ على اللغة العربية وديمومتها وإغنائها بمفردات ومصطلحات",
+                        "(ب) هذب الشعر ووضع ضوابطَ تعبيرِيَّةً له",
+                        "(ج) شجع الإسلام الشعر الذي يدافع عن الدين ويدعو للوحدة وتوحيد الصّف تحت راية الإسلام",
+                        "(د) شجع الشعر المُرسِخَ للقيم الدينية من مكاره وفضائل"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 10,
+                    question: "س10: أحد الآثار التي تركها الإسلام في الأغراض الشعرية، من حيث ازدهر فيه شعر الفتوح الإسلاميّة ونظهر الفخر بالأمّة والذين وتكوّنت أيضًا النزوُةً الأولى لشعر المديح النبوي:",
+                    options: [
+                        "(أ) حافظ على اللغة العربية وديمومتها وإغنائها بمفردات ومصطلحات",
+                        "(ب) هذب الشعر ووضع ضوابطَ تعبيرِيَّةً له",
+                        "(ج) شجع الإسلام الشعر الذي يدافع عن الدين ويدعو للوحدة وتوحيد الصّف تحت راية الإسلام",
+                        "(د) شجع الشعر المُرسِخَ للقيم الدينية من مكاره وفضائل"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 11,
+                    question: "س11: جميع ما يأتي من أبرز السمات التي تميز مدح حسان بن ثابت للرسول ﷺ في شعره، ما عدا:",
+                    options: [
+                        "(أ) تكشف منطلقاته الصادقة الديني والأثر الديني",
+                        "(ب) تكشف الصدق الموضوعي",
+                        "(ج) تأثر الشاعر العميق بالقرآن الكريم وآياته",
+                        "(د) التغزل والمبالغة في مدح الرسول ﷺ"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 12,
+                    question: "س12: من الشعراء الذين مدحوا الرسول ﷺ في عهده ﷺ:",
+                    options: [
+                        "(أ) حسان بن ثابت",
+                        "(ب) امرؤ القيس",
+                        "(ج) الشنفرى",
+                        "(د) الوليد بن المغيرة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 13,
+                    question: "س13: علل: للرسول المصطفى مكانته عند المسلمين:",
+                    options: [
+                        "(أ) رسول الدين والمثل الإنساني الأعلى",
+                        "(ب) أعظم شخصيات التاريخ الإنساني",
+                        "(ج) كل ما سبق"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 14,
+                    question: "س14: وضح دور الشعراء في مدح الرسول، مبينا أثر ذلك في الشعر العربي:",
+                    options: [
+                        "(أ) كان الشعراء الذين عاصروا الرسول قد تعلقوا بشخصيته - وهو القائد المعلم المربي الفارس الكريم الصادق الأمين، فتباهوا في مدحه",
+                        "(ب) وكانت أشعارهم تفوح حبًا وإشادةً بشخصيته وبفضائلها، ويقدمون الناس بصورة من صورة الإنسان الكامل في إنسانيته، ليقدموه به",
+                        "(ج) كل ما سبق"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 15,
+                    question: "س15: المدح النبوي في زمن الرسول الكريم صلى الله عليه وسلم: مدح الشعراء - ومنهم المخضرمون- الرسول المصطفى طيلة حياته كلّها، وكانت تلك الحملة من الشعراء الكافرين ضدّ الدين والرسول، قد ألهبت حساسة الشعراء المسلمين - ومنهم حسان بن ثابت- نصرة للدين والرسول وظل الشعراء على حرصهم الشعري على أن يمدحوا الرسول، كما ظلوا بمدحونه بعد مماته ليكون ذلك البذرة الأولية لما يُعرف بالمدح النبوي. ما هي الفكرة الرئيسية من هذا النص؟",
+                    options: [
+                        "(أ) هجوم الشعراء الكافرين على الإسلام",
+                        "(ب) تطور المدح النبوي عبر الزمن",
+                        "(ج) بداية المدح النبوي واستمراريته",
+                        "(د) دور حسان بن ثابت في الدفاع عن الإسلام"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 16,
+                    question: "س16: قال حسان بن ثابت في مدح الرسول: أغرّ عليه للنبوة خاتم من الله مشهودًا يلوح ويشهد وضمّ الإله اسم النبيّ إلى اسمه إذا قال في الخمس المؤذّن أشهدا وشقّ له من اسمه ليجله ذو العرش محمودًا وهذا محمد من الأسفلين والأوثان في الأرض تَعْبَد فأمسى سراجًا مستنيرًا وهدىً بلغ كما لاح البرق المهتدِ وأشارنا نارًا وشرّق جنة بالإسلام يهدي من أحبّ ويهتدي تحليل الأبيات: (أ) تكشف المنطلق والأثر الدينيين؛ إذ لم يعد المدح تكملاً، إنما ينطلق الشاعر من عقيدة صادقة يزكيها الأثر الديني المعروس في نفس الشاعر. (ب) تكشف الأبيات الصدق الموضوعي؛ فلا يكون في المدح مبالغة تفسد المعنى وتخرجه عن إطار الصدق الواقعي، وحدة الألفاظ والتعبيرات الدينية بارزة: النبوة، ذو العرش، فترة من الرسل، الأوثان، أنذرنا نارا، بشر، جنة، الإسلام، (ج) تلخص تأثر الشاعر العميق بالقرآن الكريم وآياته. ما هو المغزى من هذا التحليل؟",
+                    options: [
+                        "(أ) إظهار جمالية شعر حسان بن ثابت",
+                        "(ب) بيان الخصائص الفنية والدينية لشعر المدح النبوي",
+                        "(ج) مقارنة شعر حسان بن ثابت بشعراء آخرين",
+                        "(د) توثيق تاريخ الشعر الإسلامي"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 17,
+                    question: "س17: ما المقصود بصدر الإسلام؟",
+                    options: [
+                        "(أ) عصر الرسول ﷺ، والخلفاء الراشدين الأربعة",
+                        "(ب) العصر الأموي فقط",
+                        "(ج) العصر العباسي الأول",
+                        "(د) فترة ما قبل الإسلام"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 18,
+                    question: "س18: ما المقصود بالأدب في العصر الأموي؟",
+                    options: [
+                        "(أ) الأدب في ظل الدولة الأموية منذ قيامها في عهد الخليفة معاوية بن أبي سفيان حتى آخر خليفة أمويّ مروان بن محمد حين سقطت الدولة الأموية بأيدي العباسيين سنة 132 هـ",
+                        "(ب) الأدب في عصر الرسول ﷺ",
+                        "(ج) الأدب في العصر العباسي",
+                        "(د) الأدب في العصر الجاهلي"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 19,
+                    question: "س19: اذكر أهم آثار الإسلام في اللغة:",
+                    options: [
+                        "(أ) الحفاظ على اللغة العربية وديمومتها، إغناؤها بمفردات ومصطلحات",
+                        "(ب) حفظ القرآن الكريم كان سببا في ديمومة اللغة العربية وحفظها",
+                        "(ج) إغناء اللغة العربية بدلالات جديدة ومضامين ومعاني تغييريّة لم تكن تعرف من قبل",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 20,
+                    question: "س20: علل سبب ديمومة اللغة العربية:",
+                    options: [
+                        "(أ) بسبب انتشار الإسلام",
+                        "(ب) بسبب حفظ القرآن الكريم",
+                        "(ج) بسبب الشعر الجاهلي",
+                        "(د) بسبب النثر الأموي"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                }
+            ],
+            2: [
+                {
+                    id: 1,
+                    question: "س1: علل: يعد الغزل من أهم الأغراض الشعرية في الشعر العربي:",
+                    options: [
+                        "(أ) لأنه أكثرها تأثيرًا واستمالةً وإثارةً لمشاعر المتلقي، إذ يفرّد الشاعر مساحته النصيّة لعاطفة الحب ويصوغها صوغًا فنيًا جميلًا يقوم على اللغة الرقيقة العذبة والموسيقى المحببة للنفس في نسيج شعريٍ يرتفع عن التعبير الاعتيادي، معتمدًا على الأدبية والتأثير الوجداني والقصصية والتصوير الجمالي",
+                        "(ب) لأنه كان سائدًا في العصر الجاهلي",
+                        "(ج) لأنه كان محبوبًا لدى الخلفاء",
+                        "(د) لأنه كان وسيلة للكسب المادي"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 2,
+                    question: "س2: اذكر العصر الذي تراجع فيه الغزل وضعف ولم ينظم فيه الشعراء كثيرًا:",
+                    options: [
+                        "(أ) الجاهلي",
+                        "(ب) صدر الإسلام",
+                        "(ج) العصر الأموي",
+                        "(د) العصر العباسي"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 3,
+                    question: "س3: اذكر العصر الذي ازدهر فيه الغزل والتعمُّن وتنوعت أنواعه وكثر شعراؤه، وأصبح ظاهرةً من الظواهر الأدبية:",
+                    options: [
+                        "(أ) الجاهلي",
+                        "(ب) صدر الإسلام",
+                        "(ج) العصر الأموي",
+                        "(د) العصر العباسي"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 4,
+                    question: "س4: اذكر أقسام(أنماط) الغزل في العصر الأموي:",
+                    options: [
+                        "(أ) الغزل التقليدي",
+                        "(ب) الغزل العذري",
+                        "(ج) الغزل الصريح",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 5,
+                    question: "س5: ما المقصود بالغزل التقليدي؟",
+                    options: [
+                        "(أ) هو الغزل الذي قلّد فيه الشعراء المُحدّثون من سبقهم من الشعراء الجاهليين؛ بأن افتتحوا قصائدهم في المدح والفخر والهجاء والحماسة بمقدمة طللية أو غزلية",
+                        "(ب) هو الغزل العفيف الطاهر",
+                        "(ج) هو الغزل الصريح الذي يصف جمال المرأة",
+                        "(د) هو الغزل الذي ظهر في الحواضر"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 6,
+                    question: "س6: ما الذي يميز شعراء الغزل التقليدي في العصر الأموي؟",
+                    options: [
+                        "(أ) التزموا بنهج الشعراء الجاهليين بأن يجعلوا مقدمة قصائدهم المدحية أو الهجائية أو الحماسية مقدمةً طللية أو غزلية",
+                        "(ب) التزموا في بنية المقدمة بما التزم به الشعراء الجاهليون",
+                        "(ج) كل ما سبق",
+                        "(د) ابتكروا أنواعًا جديدة من الغزل"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 7,
+                    question: "س7: اذكر أهم الشعراء الأمويين الذين أبدعوا في الغزل التقليدي:",
+                    options: [
+                        "(أ) جرير والفرزدق",
+                        "(ب) مجنون ليلى وجميل بثينة",
+                        "(ج) عمر بن أبي ربيعة",
+                        "(د) قيس بن الملوح"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 8,
+                    question: "س8: ما المقصود بالغزل العذري؟",
+                    options: [
+                        "(أ) هو الغزل العفيف الطاهر الذي يُخلص فيه الشاعرُ حبًا لامرأة واحدة يُستعدُ فيه عن ذكر محاسنها الحسية، ويُبدي عواطفه الصادقة وحزنه عليها وأشواقه في مساحة نصية شعرية",
+                        "(ب) هو الغزل الذي يصف جمال المرأة الحسي",
+                        "(ج) هو الغزل التقليدي الذي يقلد الغزل الجاهلي",
+                        "(د) هو الغزل الذي ظهر في الحواضر"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 9,
+                    question: "س9: متى ظهر الغزل العذري؟",
+                    options: [
+                        "(أ) في العصر الجاهلي ولكنه لم يكن بشكل ظاهرة شعرية",
+                        "(ب) في العصر الأموي فقط",
+                        "(ج) في العصر العباسي",
+                        "(د) في عصر صدر الإسلام"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 10,
+                    question: "س10: هل ابتكر الشعراء الأمويون الغزل العذري؟",
+                    options: [
+                        "(أ) نعم، ابتكروه كاملاً",
+                        "(ب) لا، لكنه ازدهر وانتشر انتشاراً كبيراً ليغدو ظاهرة انفرد بها العصر وشاعت فيه",
+                        "(ج) نعم، ولكن بشكل محدود",
+                        "(د) لا علاقة للعصر الأموي بالغزل العذري"
+                    ],
+                    correct: 1,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 11,
+                    question: "س11: ما الذي يميز الغزل العذري عن غيره من أنواع الغزل؟",
+                    options: [
+                        "(أ) إنّ الغزل العذري غزلٌ عفيفٌ طاهرٌ مُضْحٍ في النقاء والصدي والعفة",
+                        "(ب) يصف جمال المرأة الحسي",
+                        "(ج) يستخدم للتكسب المادي",
+                        "(د) يقلد الغزل الجاهلي"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 12,
+                    question: "س12: إلى من ينسب الغزل العذري، وما معنى ذلك؟",
+                    options: [
+                        "(أ) نسب إلى بني عذرة من قبائل قضاعة لأن أبناءها عرفوا بحبهم العفيف الطاهر ولأن شعراءها أبدعوا شعرياً فيه",
+                        "(ب) نسب إلى بني أمية",
+                        "(ج) نسب إلى بني هاشم",
+                        "(د) نسب إلى قبيلة قريش"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 13,
+                    question: "س13: اذكر الأماكن التي شاع فيها الغزل العذري غير بني عذرة؟",
+                    options: [
+                        "(أ) في بوادي نجد والحجاز، ومنهم بنو عامر خاصة",
+                        "(ب) في الشام فقط",
+                        "(ج) في العراق فقط",
+                        "(د) في اليمن"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 14,
+                    question: "س14: اذكر أهم الصفات التي يتصف بها الغزل العذري:",
+                    options: [
+                        "(أ) العفة والطهارة والوفاء",
+                        "(ب) الصدق والإخلاص وثبات المحبة دومًا",
+                        "(ج) البأس والشوق وكثرة النحيب",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 15,
+                    question: "س15: اذكر أهم شعراء الغزل العذري الذين اقترن اسمه باسم محبوبته:",
+                    options: [
+                        "(أ) جميل بثينة، قيس لبنى، كثير عزة",
+                        "(ب) جرير، الفرزدق، الأخطل",
+                        "(ج) عمر بن أبي ربيعة، أبو نواس",
+                        "(د) امرؤ القيس، طرفة بن العبد"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 16,
+                    question: "س16: ما المقصود بالغزل الصريح؟",
+                    options: [
+                        "(أ) هو الغزل الحسي الذي يصف الشاعر فيه عاطفة الحب تجاه المرأة، محاولاً وصف الحبيبة بصفات تطوير محاسنها الجمالية بشيء من الحسية",
+                        "(ب) هو الغزل العفيف",
+                        "(ج) هو الغزل التقليدي",
+                        "(د) هو الغزل الديني"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 17,
+                    question: "س17: اذكر أهم تسميات الغزل الصريح؟",
+                    options: [
+                        "(أ) الغزل الحسي",
+                        "(ب) الغزل الحضري",
+                        "(ج) الغزل الصريح",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 18,
+                    question: "س18: من هو أشهر شعراء الغزل الصريح في العصر الأموي؟",
+                    options: [
+                        "(أ) عمر بن أبي ربيعة",
+                        "(ب) جميل بثينة",
+                        "(ج) قيس بن الملوح",
+                        "(د) كثير عزة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                }
+            ],
+            3: [
+                {
+                    id: 1,
+                    question: "س1: ما المقصود بفن النقائض؟",
+                    options: [
+                        "(أ) هو نوع من الشعر العربي يقوم على المبارزة الشعرية بين شاعرين إذ ينظم الشاعر قصيدة، ثم يبادره منافسه فينقض هذه القصيدة بأخرى تجري مع الأولى في وزنها وقافيتها، ويحاول أن يظهر براعته وتفوقه في الصياغة الفنية، ومعاني الهجاء والتفاخر",
+                        "(ب) هو نوع من الشعر الديني",
+                        "(ج) هو نوع من الشعر الغزلي",
+                        "(د) هو نوع من الشعر الوصفي"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 2,
+                    question: "س2: اذكر ما يميز فن النقائض عن غيره من الفنون الأدبية:",
+                    options: [
+                        "(أ) يُعدّ وثيقة تاريخية جامعة للحوادث",
+                        "(ب) يُعدّ سيِفرًا للمناقب (الصفات الحميدة) والمثالب (العيوب) الاجتماعية",
+                        "(ج) يُعدّ كتابًا للأنساب",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 3,
+                    question: "س3: اذكر أهم شعراء النقائض:",
+                    options: [
+                        "(أ) جرير مع الفرزدق والأخطل",
+                        "(ب) امرؤ القيس وطرفة بن العبد",
+                        "(ج) حسان بن ثابت وكعب بن زهير",
+                        "(د) أبو نواس والمتنبي"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 4,
+                    question: "س4: عرف النقائض من حيث اللغة:",
+                    options: [
+                        "(أ) النقائض جمع نقيضة من نقض البناء إذا هدمه، ونقض الحبل إذا حلّه، ونقض العهد إذا تحلّل منه، ونقض فلان كلام فلان إذا أثبت بطلانه",
+                        "(ب) النقائض تعني الإضافة",
+                        "(ج) النقائض تعني المديح",
+                        "(د) النقائض تعني الغزل"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 5,
+                    question: "س5: ما التساؤل الذي يُثار حول أصل فن النقائض؟",
+                    options: [
+                        "(أ) ثار الجدل ما إذا كان فن النقائض من ابتكار شعراء الهجاء في العصر الأموي أم له أصول تاريخية سابقة",
+                        "(ب) هل هو فن عربي أصيل؟",
+                        "(ج) هل تأثر بالشعر الفارسي؟",
+                        "(د) هل كان وسيلة للكسب المادي؟"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 6,
+                    question: "س6: ما النموذج الأولي لفن النقائض؟",
+                    options: [
+                        "(أ) المنافرات الشعرية التي عرفها العرب في العصر الجاهلي",
+                        "(ب) المعلقات",
+                        "(ج) شعر الصعاليك",
+                        "(د) شعر المدح"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 7,
+                    question: "س7: ما الشكل الأقرب للنقائض في صدر الإسلام؟",
+                    options: [
+                        "(أ) المنافرات الدينية بين شعراء الإسلام وشعراء قريش الذين هاجموا الإسلام",
+                        "(ب) المنافرات في الغزل",
+                        "(ج) المنافرات في الفخر",
+                        "(د) المنافرات في الرثاء"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 8,
+                    question: "س8: ما الخصوصية التي تميز فن النقائض عن المنافرات؟",
+                    options: [
+                        "(أ) تميزت النقائض بعقلية جديدة وفكر متطور، تعتمد على المنطق والهجاء المفحم الذي ليس له ضوابط أو أدبيّات",
+                        "(ب) كانت أكثر تنظيماً",
+                        "(ج) كانت أكثر تهذيباً",
+                        "(د) كانت مقصورة على النخبة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 9,
+                    question: "س9: ما الغاية الأدبية من الهجاء في العصر الأموي؟",
+                    options: [
+                        "(أ) كان تنافسًا أدبيًا بهدف إلى تحقيق الشهرة الأدبية",
+                        "(ب) كان للدفاع عن القبيلة",
+                        "(ج) كان للتكسب المادي",
+                        "(د) كان لنشر الدين"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 10,
+                    question: "س10: ما القيد الفني الذي كان يلتزم به شاعر النقائض الأموي؟",
+                    options: [
+                        "(أ) كان عليه أن يلتزم بنفس الوزن والقافية التي بدأ بها خصمه، وينقض جميع معانيه دون أن يهمل الجانب الجمالي للنص",
+                        "(ب) كان عليه أن يلتزم ببحور معينة فقط",
+                        "(ج) كان عليه أن يلتزم بعدد محدد من الأبيات",
+                        "(د) كان عليه أن يلتزم بموضوع واحد"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 11,
+                    question: "س11: اذكر المسرح الذي دارت فيه النقائض؟ وما سبب اختياره؟",
+                    options: [
+                        "(أ) كان يُقام في سوق المربد قرب بوابة البصرة، واختير بسبب موقعه ومكانته التجارية وكثرة زواره ومرتاديه",
+                        "(ب) كان يُقام في المساجد",
+                        "(ج) كان يُقام في قصور الخلفاء",
+                        "(د) كان يُقام في الأسواق العامة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 12,
+                    question: "س12: اذكر أهم أسباب نمو (انتشار وازدهار) فن النقائض في العصر الأموي:",
+                    options: [
+                        "(أ) الانشغال بالمصالح القبلية",
+                        "(ب) التغيرات الاجتماعية العميقة",
+                        "(ج) العامل التنويري العقلي",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 13,
+                    question: "س13: اذكر أهم أشهر أهل النقائض التي اتفقت العرب عليهم وعلى ماذا اتفقوا:",
+                    options: [
+                        "(أ) جرير: وخصوه بالفضل في الهجاء والغزل والرثاء",
+                        "(ب) الفرزدق: في الفخر",
+                        "(ج) الأخطل: في المدح",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 14,
+                    question: "س14: اذكر مثلاً على طرفة من أطراف قصص النقائض:",
+                    options: [
+                        "(أ) قصة جرير مع الراعي النميري",
+                        "(ب) قصة الفرزدق مع الأخطل",
+                        "(ج) قصة امرئ القيس مع طرفة",
+                        "(د) قصة حسان بن ثابت مع كعب بن زهير"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 15,
+                    question: "س15: من خلال قصة الراعي النميري مع جرير، ماذا حدث عندما فضّل الراعي النميري الفرزدق على جرير؟",
+                    options: [
+                        "(أ) هجاه جرير بقصيدة لاذعة",
+                        "(ب) هجاه الفرزدق",
+                        "(ج) هجاه الأخطل",
+                        "(د) لم يهجه أحد"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 16,
+                    question: "س16: ما معنى البيت الذي قاله جرير في الراعي النميري: \"فَضّ الطّرف إنّك من نُمير\"؟",
+                    options: [
+                        "(أ) يعيره بقبيلته النمير التي لا قيمة لها عنده",
+                        "(ب) يمدح قبيلته",
+                        "(ج) يهدده",
+                        "(د) يستعطفه"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 17,
+                    question: "س17: كيف كانت ردة فعل الراعي النميري بعد أن هجاه جرير؟",
+                    options: [
+                        "(أ) انصرف خائبًا إلى قبيلته وهو يردد: فضحنا الله يا جرير",
+                        "(ب) هجا جرير مرة أخرى",
+                        "(ج) اعتذر لجرير",
+                        "(د) هاجر من البصرة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 18,
+                    question: "س18: من العوامل الاجتماعية التي ساهمت في ازدهار فن النقائض:",
+                    options: [
+                        "(أ) ترف الحياة والرخاء الذي خلق حاجة للتسلية وسدّ الفراغ",
+                        "(ب) انتشار التعليم",
+                        "(ج) ظهور الطبقة المتوسطة",
+                        "(د) هجرة القبائل"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 19,
+                    question: "س19: من العوامل العقلية التي ساعدت على نمو فن النقائض:",
+                    options: [
+                        "(أ) نمو العقل العربي يفعل التعلم والاطلاع على الثقافات وأساليب الحوار والمناظرة",
+                        "(ب) انتشار التصوف",
+                        "(ج) ظهور الفرق الكلامية",
+                        "(د) تطور العلوم الدينية"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 20,
+                    question: "س20: من الدوافع النفسية التي جعلت الشعراء يقبلون على فن النقائض:",
+                    options: [
+                        "(أ) السعي إلى الشهرة من خلال الهجاء الذي يجذب الناس",
+                        "(ب) الرغبة في الكسب المادي",
+                        "(ج) الرغبة في خدمة المجتمع",
+                        "(د) الرغبة في نشر الدين"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                }
+            ],
+            4: [
+                {
+                    id: 1,
+                    question: "س1: ما السبب الرئيس لازدهار فن الخطابة؟",
+                    options: [
+                        "(أ) قيام الدولة الإسلامية",
+                        "(ب) انتشار التعليم",
+                        "(ج) ظهور الخلفاء",
+                        "(د) تطور اللغة العربية"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 2,
+                    question: "س2: ما الدور الذي أدته الخطابة في عهد الرسول؟",
+                    options: [
+                        "(أ) أداة للدعوة إلى الدين الحنيف، وتشريع الضوابط والتعاليم، وتهذيب المسلمين بآداب رفيعة، وبيان المعاني الروحية للإسلام، ووضع حلول للمشكلات الدينوية",
+                        "(ب) وسيلة للتفاخر",
+                        "(ج) وسيلة للترفيه",
+                        "(د) وسيلة للتعليم فقط"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 3,
+                    question: "س3: ما المعايير الجديدة التي وضعتها الخطبة النبوية للخطبة؟",
+                    options: [
+                        "(أ) يخطب فيها الخطيب خطبتين، يستريح بينهما، يقف على منبر، يُسلّم على الناس، تبدأ بحمد الله والثناء عليه والصلاة على النبي الله، وشهادة أن لا إله إلا الله وأن محمداً رسول الله، ويأمر فيها بتقوى الله والصلاة على النبي الله، ويكثر فيها الدعاء في نهايتها",
+                        "(ب) خطبة واحدة طويلة",
+                        "(ج) خطبة دون منبر",
+                        "(د) خطبة باللغة الفصحى فقط"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 4,
+                    question: "س4: ما المقصود بالتحميد في الخطبة النبوية؟",
+                    options: [
+                        "(أ) هو بدء الخطبة بحمد الله تعالى والثناء عليه، والصلاة على رسوله المصطفى الله، وشهادة أن لا إله إلا الله وأن محمداً رسول الله",
+                        "(ب) هو ختام الخطبة بالدعاء",
+                        "(ج) هو الجزء الأوسط من الخطبة",
+                        "(د) هو استعراض تاريخ الإسلام"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 5,
+                    question: "س5: ما العوامل التي ساهمت في ازدهار الخطابة في العصر الأموي؟",
+                    options: [
+                        "(أ) ظهور الفرق الإسلامية",
+                        "(ب) كثرة الفتوحات",
+                        "(ج) ازدهار الحياة السياسية",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 6,
+                    question: "س6: ما المقصود بالخطبة الدينية؟",
+                    options: [
+                        "(أ) وهي الخطبة التي تقال في المناسبات الدينية، ومنها خطبة الجمعة وخطبة العيدين، وخطبة عرفة",
+                        "(ب) الخطبة السياسية",
+                        "(ج) الخطبة الحربية",
+                        "(د) الخطبة الاجتماعية"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 7,
+                    question: "س7: اذكر مثلاً على الخطبة الدينية:",
+                    options: [
+                        "(أ) خطبة حجة الوداع، أبلغ الخطب الدينية خطبة الرسول الله في يوم عرفة",
+                        "(ب) خطبة أبي بكر الصديق رضي الله عنه بعد مبايعته بالخلافة",
+                        "(ج) خطبة خالد بن الوليد رضي الله عنه في اليرموك",
+                        "(د) خطبة عمر بن الخطاب رضي الله عنه"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 8,
+                    question: "س8: ما المقصود بخطبة الحماسة والجهاد والفتوح؟",
+                    options: [
+                        "(أ) وهي الخطبة التي تقال قبل المعركة وتحثّ الجيوش على الإثارة الحماسة والحضّ على الشجاعة والإقدام والمصابرة والجهاد في سبيل الله",
+                        "(ب) الخطبة الدينية",
+                        "(ج) خطبة الزواج",
+                        "(د) خطبة البيعة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 9,
+                    question: "س9: اذكر مثلاً على خطبة الحماسة والجهاد والفتوح؟",
+                    options: [
+                        "(أ) خطبة خالد بن الوليد رضي الله عنه في اليرموك",
+                        "(ب) خطبة حجة الوداع",
+                        "(ج) خطبة أبي بكر الصديق رضي الله عنه",
+                        "(د) خطبة عمر بن الخطاب رضي الله عنه"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 10,
+                    question: "س10: ما المقصود بخطبة البيعة؟",
+                    options: [
+                        "(أ) وهي الخطبة التي يقولها الخليفة بعد أن يبايعه الناس على الخلافة وتولّيه أمورهم",
+                        "(ب) خطبة الزواج",
+                        "(ج) خطبة العيد",
+                        "(د) خطبة الجمعة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 11,
+                    question: "س11: اذكر مثالاً على خطبة البيعة:",
+                    options: [
+                        "(أ) خطبة أبي بكر الصديق رضي الله عنه بعد مبايعته بالخلافة",
+                        "(ب) خطبة حجة الوداع",
+                        "(ج) خطبة خالد بن الوليد رضي الله عنه",
+                        "(د) خطبة عمر بن الخطاب رضي الله عنه"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 12,
+                    question: "س12: ما المقصود بخطبة الزواج؟",
+                    options: [
+                        "(أ) وهي التي يقولها خطيب من أهل الرجل عند طلب يد الفتاة، وتعرف بخطبة الحاجة",
+                        "(ب) خطبة الجمعة",
+                        "(ج) خطبة العيد",
+                        "(د) خطبة البيعة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 13,
+                    question: "س13: اذكر أهم الخصائص الأسلوبية لفن الخطابة:",
+                    options: [
+                        "(أ) جزالة اللفظ وفساحته",
+                        "(ب) وضوح المعنى واستقامة التعبير",
+                        "(ج) حسن الترابط والنسج بين أجزاء الخطبة",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 14,
+                    question: "س14: ما هي مميزات الخطبة النبوية؟",
+                    options: [
+                        "(أ) الإقناع والتأثير، بأن يكثّر الخطيب من الحجج والأدلة من جهة ويعتمد أسلوب الخطاب من جهة ثانية، ويكثر من أساليب الدعاء والطلب والتنبيه أيضاً",
+                        "(ب) الطول والمبالغة",
+                        "(ج) استخدام اللغة العامية",
+                        "(د) التركيز على السجع فقط"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 15,
+                    question: "س15: ما هي أنواع الخطابة التي ازدهرت في العصر الأموي؟",
+                    options: [
+                        "(أ) الخطبة الدينية",
+                        "(ب) خطبة الحماسة والجهاد والفتوح",
+                        "(ج) خطبة البيعة",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 16,
+                    question: "س16: ما الفرق بين فن الرسائل في العصر الجاهلي والعصر الإسلامي؟",
+                    options: [
+                        "(أ) قلّة الرسائل وندرتها في العصر الجاهلي، أما في العصر الإسلامي فقد ازدهرت",
+                        "(ب) لم يكن هناك فرق",
+                        "(ج) كانت الرسائل في العصر الجاهلي أكثر تطوراً",
+                        "(د) اختفت الرسائل في العصر الإسلامي"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 17,
+                    question: "س17: ما هي عوامل ازدهار فن الرسائل في العصر الإسلامي؟",
+                    options: [
+                        "(أ) أثر الإسلام في نشر العلم والمعرفة والتعلم والحث على نشر الدين والإقناع",
+                        "(ب) إنشاء ديوان الرسائل",
+                        "(ج) اتساع رقعة الدولة الإسلامية وحاجة الأمصار والولايات إلى التواصل مع مركز الخلافة",
+                        "(د) جميع ما سبق"
+                    ],
+                    correct: 3,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 18,
+                    question: "س18: ما هي أنواع الرسائل في العصر الإسلامي؟",
+                    options: [
+                        "(أ) الرسائل الديوانية",
+                        "(ب) الرسائل الوجدانية (الإخوانية)",
+                        "(ج) كلاهما",
+                        "(د) لا يوجد أنواع"
+                    ],
+                    correct: 2,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 19,
+                    question: "س19: ما المقصود بالرسائل الديوانية؟",
+                    options: [
+                        "(أ) هي المراسلات الرسمية التي تتم بين الخليفة وولاته أو قادة جيشه، والمراسلات التي تتم بين الولايات والأمصار والعاصمة في الشؤون المتنوعة، والمراسلات بين الدولة وغيرها من الدول",
+                        "(ب) الرسائل الشخصية",
+                        "(ج) الرسائل الأدبية",
+                        "(د) الرسائل الدينية"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                },
+                {
+                    id: 20,
+                    question: "س20: ما المقصود بالرسائل الوجدانية (الإخوانية)؟",
+                    options: [
+                        "(أ) وهي الرسائل التي تكون بين الأهل والأصدقاء والأحبّة بعيداً عن الصفة الرسمية للمرسل والمرسل إليه",
+                        "(ب) الرسائل الرسمية",
+                        "(ج) رسائل الشكوى",
+                        "(د) رسائل التهنئة"
+                    ],
+                    correct: 0,
+                    answered: false,
+                    userAnswer: null,
+                    isCorrect: false
+                }
+            ]
+        };
+
+        // حالة التطبيق
+        let currentLesson = 1;
+        let totalQuestions = 78;
+        let answeredQuestions = 0;
+        let correctAnswers = 0;
+        let totalScore = 0;
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء الأسئلة لكل درس
+            createQuestions();
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            // إضافة مستمعي الأحداث
+            setupEventListeners();
+            
+            // تعيين الدرس النشط
+            setActiveLesson(1);
+        });
+
+        // إنشاء الأسئلة ديناميكياً
+        function createQuestions() {
+            for (let lessonId in questionsData) {
+                const questionsList = document.getElementById(`questions-list-${lessonId}`);
+                const questions = questionsData[lessonId];
+                
+                questions.forEach((q, index) => {
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'question';
+                    questionElement.id = `question-${lessonId}-${q.id}`;
+                    
+                    questionElement.innerHTML = `
+                        <div class="question-header">
+                            <div class="question-number">سؤال ${q.id}</div>
+                            <div class="question-status">غير مجاب</div>
+                        </div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="options-container">
+                            ${q.options.map((option, optIndex) => `
+                                <div class="option" data-question="${lessonId}-${q.id}" data-option="${optIndex}">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                    questionsList.appendChild(questionElement);
+                });
+            }
+        }
+
+        // تعيين الدرس النشط
+        function setActiveLesson(lessonId) {
+            currentLesson = lessonId;
+            
+            // تحديث بطاقات الدروس
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                card.classList.remove('active');
+                if (parseInt(card.dataset.lesson) === lessonId) {
+                    card.classList.add('active');
+                }
+            });
+            
+            // تحديث حاويات الأسئلة
+            document.querySelectorAll('.questions-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            document.getElementById(`lesson-${lessonId}`).classList.add('active');
+            
+            // تحديث أزرار التنقل
+            updateNavigationButtons();
+        }
+
+        // تحديث أزرار التنقل بين الدروس
+        function updateNavigationButtons() {
+            const prevLesson = document.querySelectorAll('#prev-lesson, #prev-lesson-2, #prev-lesson-3, #prev-lesson-4');
+            const nextLesson = document.querySelectorAll('#next-lesson, #next-lesson-2, #next-lesson-3, #next-lesson-4');
+            
+            // تفعيل/تعطيل أزرار السابق
+            if (currentLesson === 1) {
+                prevLesson.forEach(btn => btn.disabled = true);
+            } else {
+                prevLesson.forEach(btn => btn.disabled = false);
+            }
+            
+            // تفعيل/تعطيل أزرار التالي
+            if (currentLesson === 4) {
+                nextLesson.forEach(btn => btn.disabled = true);
+            } else {
+                nextLesson.forEach(btn => btn.disabled = false);
+            }
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            // حساب الإحصائيات
+            answeredQuestions = 0;
+            correctAnswers = 0;
+            totalScore = 0;
+            
+            for (let lessonId in questionsData) {
+                const questions = questionsData[lessonId];
+                let lessonAnswered = 0;
+                let lessonCorrect = 0;
+                
+                questions.forEach(q => {
+                    if (q.answered) {
+                        answeredQuestions++;
+                        lessonAnswered++;
+                        
+                        if (q.isCorrect) {
+                            correctAnswers++;
+                            lessonCorrect++;
+                            totalScore += 10; // 10 نقاط لكل إجابة صحيحة
+                        }
+                    }
+                });
+                
+                // تحديث تقدم الدرس
+                const lessonProgress = lessonAnswered > 0 ? (lessonAnswered / questions.length) * 100 : 0;
+                document.querySelector(`.lesson-progress-fill[data-lesson="${lessonId}"]`).style.width = `${lessonProgress}%`;
+                document.querySelectorAll(`.lesson-card[data-lesson="${lessonId}"] .lesson-progress-text`).forEach(el => {
+                    el.textContent = `${Math.round(lessonProgress)}%`;
+                });
+            }
+            
+            // تحديث الإحصائيات العامة
+            const overallProgress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progress-fill').style.width = `${overallProgress}%`;
+            document.getElementById('overall-progress').textContent = `${Math.round(overallProgress)}%`;
+            
+            // تحديث الإحصائيات في الهيدر
+            document.querySelectorAll('.stat-value')[2].textContent = `${Math.round(overallProgress)}%`;
+            document.querySelectorAll('.stat-value')[3].textContent = totalScore;
+            document.querySelectorAll('.stat-value')[4].textContent = answeredQuestions;
+            document.querySelectorAll('.stat-value')[5].textContent = answeredQuestions > 0 ? `${Math.round((correctAnswers / answeredQuestions) * 100)}%` : '0%';
+            
+            // تحديث النتائج
+            updateResults();
+        }
+
+        // تحديث النتائج
+        function updateResults() {
+            document.getElementById('total-answered').textContent = answeredQuestions;
+            document.getElementById('correct-answers').textContent = correctAnswers;
+            document.getElementById('accuracy-rate').textContent = answeredQuestions > 0 ? `${Math.round((correctAnswers / answeredQuestions) * 100)}%` : '0%';
+            document.getElementById('total-score').textContent = totalScore;
+            
+            // تحديث نتائج الدروس
+            const lessonResults = document.getElementById('lesson-results');
+            lessonResults.innerHTML = '';
+            
+            for (let lessonId in questionsData) {
+                const questions = questionsData[lessonId];
+                let lessonAnswered = 0;
+                let lessonCorrect = 0;
+                
+                questions.forEach(q => {
+                    if (q.answered) {
+                        lessonAnswered++;
+                        if (q.isCorrect) lessonCorrect++;
+                    }
+                });
+                
+                const lessonResult = document.createElement('div');
+                lessonResult.className = 'lesson-result';
+                
+                const lessonTitle = document.querySelector(`.lesson-card[data-lesson="${lessonId}"] .lesson-title`).textContent;
+                
+                lessonResult.innerHTML = `
+                    <div class="lesson-result-title">${lessonTitle}</div>
+                    <div class="lesson-result-score">${lessonAnswered}/${questions.length} (${lessonAnswered > 0 ? Math.round((lessonCorrect / lessonAnswered) * 100) : 0}%)</div>
+                `;
+                
+                lessonResults.appendChild(lessonResult);
+            }
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // النقر على بطاقات الدروس
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const lessonId = parseInt(this.dataset.lesson);
+                    setActiveLesson(lessonId);
+                });
+            });
+            
+            // النقر على خيارات الأسئلة
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const [lessonId, questionId] = this.dataset.question.split('-');
+                    const optionIndex = parseInt(this.dataset.option);
+                    
+                    answerQuestion(parseInt(lessonId), parseInt(questionId), optionIndex);
+                });
+            });
+            
+            // أزرار التنقل بين الدروس
+            document.querySelectorAll('#prev-lesson, #prev-lesson-2, #prev-lesson-3, #prev-lesson-4').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (currentLesson > 1) {
+                        setActiveLesson(currentLesson - 1);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('#next-lesson, #next-lesson-2, #next-lesson-3, #next-lesson-4').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (currentLesson < 4) {
+                        setActiveLesson(currentLesson + 1);
+                    }
+                });
+            });
+            
+            // أزرار التحكم
+            document.getElementById('reset-lesson').addEventListener('click', function() {
+                resetLesson(currentLesson);
+            });
+            
+            document.getElementById('reset-all').addEventListener('click', function() {
+                if (confirm('هل أنت متأكد من إعادة تعيين جميع الدروس؟ سيتم حذف جميع الإجابات.')) {
+                    resetAllLessons();
+                }
+            });
+            
+            document.getElementById('show-results').addEventListener('click', function() {
+                document.getElementById('results').classList.add('active');
+            });
+            
+            document.getElementById('close-results').addEventListener('click', function() {
+                document.getElementById('results').classList.remove('active');
+            });
+            
+            document.getElementById('print-results').addEventListener('click', function() {
+                window.print();
+            });
+            
+            document.getElementById('print-btn').addEventListener('click', function() {
+                document.getElementById('results').classList.add('active');
+            });
+        }
+
+        // معالجة إجابة السؤال
+        function answerQuestion(lessonId, questionId, selectedOption) {
+            const question = questionsData[lessonId].find(q => q.id === questionId);
+            
+            // إذا كان السؤال مجاباً بالفعل، لا نفعل شيئاً
+            if (question.answered) return;
+            
+            // تحديث حالة السؤال
+            question.answered = true;
+            question.userAnswer = selectedOption;
+            question.isCorrect = (selectedOption === question.correct);
+            
+            // تحديث واجهة السؤال
+            const questionElement = document.getElementById(`question-${lessonId}-${questionId}`);
+            const options = questionElement.querySelectorAll('.option');
+            const statusElement = questionElement.querySelector('.question-status');
+            
+            // تحديث حالة الخيارات
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                
+                if (index === selectedOption) {
+                    option.classList.add('selected');
+                }
+                
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedOption && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+                
+                // إلغاء تفعيل الخيارات بعد الإجابة
+                option.style.pointerEvents = 'none';
+            });
+            
+            // تحديث حالة السؤال
+            if (question.isCorrect) {
+                statusElement.textContent = 'صحيح';
+                statusElement.classList.add('correct');
+                statusElement.classList.remove('incorrect');
+            } else {
+                statusElement.textContent = 'غير صحيح';
+                statusElement.classList.add('incorrect');
+                statusElement.classList.remove('correct');
+            }
+            
+            // تحديث الإحصائيات
+            updateStats();
+        }
+
+        // إعادة تعيين درس معين
+        function resetLesson(lessonId) {
+            if (confirm(`هل أنت متأكد من إعادة تعيين الدرس ${lessonId}؟ سيتم حذف جميع إجابات هذا الدرس.`)) {
+                const questions = questionsData[lessonId];
+                
+                // إعادة تعيين بيانات الأسئلة
+                questions.forEach(q => {
+                    q.answered = false;
+                    q.userAnswer = null;
+                    q.isCorrect = false;
+                });
+                
+                // إعادة تعيين واجهة الأسئلة
+                const questionsList = document.getElementById(`questions-list-${lessonId}`);
+                const questionElements = questionsList.querySelectorAll('.question');
+                
+                questionElements.forEach((questionElement, index) => {
+                    const options = questionElement.querySelectorAll('.option');
+                    const statusElement = questionElement.querySelector('.question-status');
+                    
+                    // إعادة تعيين الخيارات
+                    options.forEach(option => {
+                        option.classList.remove('selected', 'correct', 'incorrect');
+                        option.style.pointerEvents = 'auto';
+                    });
+                    
+                    // إعادة تعيين حالة السؤال
+                    statusElement.textContent = 'غير مجاب';
+                    statusElement.classList.remove('correct', 'incorrect');
+                });
+                
+                // تحديث الإحصائيات
+                updateStats();
+                
+                alert(`تم إعادة تعيين الدرس ${lessonId} بنجاح.`);
+            }
+        }
+
+        // إعادة تعيين جميع الدروس
+        function resetAllLessons() {
+            for (let lessonId in questionsData) {
+                const questions = questionsData[lessonId];
+                
+                // إعادة تعيين بيانات الأسئلة
+                questions.forEach(q => {
+                    q.answered = false;
+                    q.userAnswer = null;
+                    q.isCorrect = false;
+                });
+                
+                // إعادة تعيين واجهة الأسئلة
+                const questionsList = document.getElementById(`questions-list-${lessonId}`);
+                const questionElements = questionsList.querySelectorAll('.question');
+                
+                questionElements.forEach((questionElement, index) => {
+                    const options = questionElement.querySelectorAll('.option');
+                    const statusElement = questionElement.querySelector('.question-status');
+                    
+                    // إعادة تعيين الخيارات
+                    options.forEach(option => {
+                        option.classList.remove('selected', 'correct', 'incorrect');
+                        option.style.pointerEvents = 'auto';
+                    });
+                    
+                    // إعادة تعيين حالة السؤال
+                    statusElement.textContent = 'غير مجاب';
+                    statusElement.classList.remove('correct', 'incorrect');
+                });
+            }
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            alert('تم إعادة تعيين جميع الدروس بنجاح.');
+        }
+    </script>
+</body>
+</html>
